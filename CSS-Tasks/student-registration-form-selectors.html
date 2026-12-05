@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registration Form</title>
+    <style>
+        /* Universal Selector */
+        * {
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        /* Tag Selector */
+        body {
+            background-color: #eef3f2;
+            color: #1e293b;
+            margin: 30px auto;
+            max-width: 720px;
+            padding: 0 16px;
+        }
+
+        label {
+            font-size: 16px;
+            color: #0f4c5c;
+        }
+
+        /* ID & Grouping Selector */
+        #fullname,
+        #username,
+        #email,
+        #phone,
+        #password,
+        #confirm,
+        #dob,
+        #address,
+        #qualification,
+        #course,
+        #state,
+        #english,
+        #telugu,
+        #hindi,
+        #resume,
+        #favcolor {
+            font-size: 15px;
+        }
+
+        /* Class Selector */
+        .form-section {
+            background-color: #ffffff;
+            padding: 22px 26px;
+            border-radius: 14px;
+            border: 1.5px solid #cbd5e1;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+        }
+
+        /* Descendant Selector */
+        fieldset input {
+            margin-bottom: 6px;
+            accent-color: #0d9488;
+            border-radius: 8px;
+            padding: 8px 10px;
+        }
+
+        fieldset select {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #94a3b8;
+            background-color: #f8fafc;
+        }
+
+        /* Child Selector */
+        fieldset > textarea {
+            padding: 10px;
+            border-radius: 10px;
+            border: 1.5px solid #94a3b8;
+            width: 100%;
+            max-width: 420px;
+        }
+
+        fieldset > legend {
+            color: #0f766e;
+            font-size: 20px;
+            font-weight: bold;
+            padding: 0 10px;
+            background-color: #ffffff;
+            border-radius: 6px;
+        }
+
+        form > button {
+            font-size: 17px;
+            font-weight: bold;
+            margin-top: 8px;
+            margin-right: 10px;
+            padding: 10px 26px;
+            border-radius: 10px;
+            color: #ffffff;
+            background-color: #0d9488;
+            border: none;
+        }
+
+        /* Adjacent Sibling Selector */
+        input + label {
+            margin-right: 14px;
+            color: #334155;
+            font-weight: normal;
+        }
+
+        h1 + hr {
+            border: none;
+            height: 2px;
+            background-color: #0d9488;
+            width: 50%;
+            margin-bottom: 24px;
+        }
+
+        /* General Sibling Selector */
+        input[type="radio"] ~ label {
+            color: #0f766e;
+            font-style: italic;
+        }
+
+        input[type="checkbox"] ~ label {
+            background-color: #f0fdfa;
+            padding: 3px 8px;
+            border-radius: 6px;
+            border: 1px solid #ccfbf1;
+        }
+
+        /* First-Child Pseudo-Class */
+        option:first-child {
+            color: #64748b;
+            font-style: italic;
+        }
+
+        fieldset:first-child {
+            border: 2px solid #0d9488;
+            background-color: #f7fcfb;
+        }
+
+        /* Last-Child Pseudo-Class */
+        option:last-child {
+            font-weight: bold;
+            color: #0f766e;
+        }
+
+        button:last-child {
+            background-color: #e11d48;
+            color: #ffffff;
+        }
+
+        /* Nth-Child Pseudo-Class */
+        option:nth-child(even) {
+            background-color: #f0fdfa;
+        }
+
+        option:nth-child(3) {
+            color: #b45309;
+            font-weight: bold;
+        }
+
+        /* First-of-Type Pseudo-Class */
+        label:first-of-type {
+            color: #0f766e;
+            text-decoration: underline;
+        }
+
+        input:first-of-type {
+            border: 1.5px solid #0d9488;
+            background-color: #f0fdfa;
+        }
+
+        /* Last-of-Type Pseudo-Class */
+        fieldset:last-of-type {
+            border: 2px dashed #0284c7;
+            background-color: #f8fafc;
+        }
+
+        select:last-of-type {
+            border: 1.5px solid #d97706;
+            background-color: #fffbeb;
+        }
+
+        label:last-of-type {
+            color: #0369a1;
+            font-weight: bold;
+        }
+
+        /* Interactive State Pseudo-Classes */
+        button:hover {
+            background-color: #115e59;
+            color: #ffffff;
+            cursor: pointer;
+        }
+
+        button:last-child:hover {
+            background-color: #be123c;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border: 2px solid #0d9488;
+            background-color: #f0fdfa;
+        }
+
+        button:active {
+            transform: scale(0.96);
+        }
+
+        a:visited {
+            color: #0369a1;
+        }
+
+        /* Pseudo-Elements */
+        h1::first-letter {
+            color: #0d9488;
+            font-size: 42px;
+        }
+
+        legend::before {
+            content: "✦ ";
+            color: #0d9488;
+        }
+
+        label[for="fullname"]::after,
+        label[for="email"]::after,
+        label[for="password"]::after {
+            content: " *";
+            color: #e11d48;
+            font-weight: bold;
+        }
+
+        input::placeholder,
+        textarea::placeholder {
+            color: #94a3b8;
+            font-style: italic;
+        }
+
+        ::selection {
+            background-color: #0d9488;
+            color: #ffffff;
+        }
+
+        li::marker {
+            color: #0d9488;
+            font-size: 18px;
+        }
+
+        /* Attribute Selectors */
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="tel"],
+        input[type="date"] {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1.5px solid #94a3b8;
+        }
+
+        input[required] {
+            border-left: 4px solid #0d9488;
+        }
+
+        input[placeholder^="Enter"] {
+            background-color: #f8fafc;
+        }
+
+        input[accept$=".docx"] {
+            background-color: #fef3c7;
+            padding: 6px;
+            border-radius: 8px;
+        }
+
+        label[for*="word"],
+        label[for*="confirm"] {
+            color: #be123c;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+    <h1 align="center">Student Registration Form</h1>
+    <hr>
+    <form action="" method="post">
+        <fieldset class="form-section">
+            <legend>Personal Information</legend>
+
+            <label for="fullname">Full Name:</label>
+            <input type="text" id="fullname" placeholder="Enter your full name" required>
+            <br><br>
+            <label for="username">Username:</label>
+            <input type="text" id="username" placeholder="Enter username" required>
+            <br><br>
+            <label for="email">Email Address:</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+            <br><br>
+            <label for="phone">Phone Number:</label>
+            <input type="tel" id="phone" pattern="[6-9]{1}[0-9]{9}" placeholder="Enter 10 digit Phone No" required>
+            <br><br>
+            <label for="password">Password:</label>
+            <input type="password" id="password" placeholder="Enter password" required>
+            <br><br>
+            <label for="confirm">Confirm Password:</label>
+            <input type="password" id="confirm" placeholder="Confirm password" required>
+            <br><br>
+            <label for="dob">Date of Birth:</label>
+            <input type="date" id="dob" required>
+            <br><br>
+            <label>Gender:</label>
+            <input type="radio" id="male" name="gender" value="Male" required>
+            <label for="male">Male</label>
+            <input type="radio" id="female" name="gender" value="Female">
+            <label for="female">Female</label>
+            <input type="radio" id="other" name="gender" value="Other">
+            <label for="other">Other</label>
+            <br><br>
+            <label for="address">Address:</label>
+            <br>
+            <textarea id="address" name="address" rows="4" cols="40" placeholder="Enter your full address"
+                required></textarea>
+            <br><br>
+        </fieldset>
+        <br>
+
+        <fieldset class="form-section">
+            <legend>Educational Information</legend>
+            <label for="qualification">Select Qualification:</label>
+            <select id="qualification" name="qualification" required>
+                <option value="">Choose Qualification</option>
+                <option value="SSC">SSC</option>
+                <option value="Intermediate">Intermediate</option>
+                <option value="Diploma">Diploma</option>
+                <option value="BTech">B.Tech</option>
+                <option value="Degree">Degree</option>
+                <option value="MTech">M.Tech</option>
+            </select>
+            <br><br>
+            <label for="course">Select Course:</label>
+            <select id="course" name="course" required>
+                <option value="">Choose Course</option>
+                <option value="CSE">Computer Science Engineering</option>
+                <option value="IT">Information Technology</option>
+                <option value="ECE">Electronics and Communication</option>
+                <option value="EEE">Electrical and Electronics</option>
+                <option value="MECH">Mechanical Engineering</option>
+                <option value="CIVIL">Civil Engineering</option>
+            </select>
+            <br><br>
+            <label for="state">Select State:</label>
+            <select id="state" name="state" required>
+                <option value="">Choose State</option>
+                <option value="AP">Andhra Pradesh</option>
+                <option value="TS">Telangana</option>
+                <option value="KA">Karnataka</option>
+                <option value="TN">Tamil Nadu</option>
+                <option value="KL">Kerala</option>
+            </select>
+            <br><br>
+        </fieldset>
+        <br>
+
+        <fieldset class="form-section">
+            <legend>Technical Skills</legend>
+            <label>Select Your Skills:</label>
+            <br><br>
+            <input type="checkbox" id="html" name="skills" value="HTML">
+            <label for="html">HTML</label>
+            <input type="checkbox" id="css" name="skills" value="CSS">
+            <label for="css">CSS</label>
+            <input type="checkbox" id="javascript" name="skills" value="JavaScript">
+            <label for="javascript">JavaScript</label>
+            <input type="checkbox" id="java" name="skills" value="Java">
+            <label for="java">Java</label>
+            <input type="checkbox" id="python" name="skills" value="Python">
+            <label for="python">Python</label>
+            <input type="checkbox" id="csharp" name="skills" value="C#">
+            <label for="csharp">C#</label>
+            <br><br>
+        </fieldset>
+        <br>
+
+        <fieldset class="form-section">
+            <legend>Additional Information</legend>
+            <label for="english">English Language</label>
+            <input type="range" id="english" name="english" min="0" max="100" value="50">
+            <br>
+            <label for="telugu">Telugu Language</label>
+            <input type="range" id="telugu" name="telugu" min="0" max="100" value="50">
+            <br>
+            <label for="hindi">Hindi Language</label>
+            <input type="range" id="hindi" name="hindi" min="0" max="100" value="50">
+            <br><br>
+            <label for="resume">Upload Resume:</label>
+            <input type="file" id="resume" name="resume" accept=".pdf,.doc,.docx">
+            <br><br>
+            <label for="favcolor">Choose Favorite Color:</label>
+            <input type="color" id="favcolor" name="favcolor">
+            <br><br>
+        </fieldset>
+        <br>
+
+        <button type="submit">Submit</button>
+        <button type="reset">Reset</button>
+    </form>
+
+</body>
+
+</html>
