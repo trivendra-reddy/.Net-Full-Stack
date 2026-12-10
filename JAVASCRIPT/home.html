@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home</title>
+</head>
+<body>
+  <h1>Home Page</h1>
+  <p>You are successfully logged in.</p>
+  <button id="logoutButton">Logout</button>
+
+  <script>
+    const currentUser = JSON.parse(localStorage.getItem("currentUser"));
+
+    // If nobody is logged in, go back to the login page.
+    if (!currentUser) {
+      window.location.href = "login.html";
+    } else {
+      // Show the welcome popup after entering the home page.
+      alert("Hello, " + currentUser.name + "! Welcome to the Home Page.");
+    }
+
+    document.getElementById("logoutButton").addEventListener("click", function() {
+      localStorage.removeItem("currentUser");
+      window.location.href = "login.html";
+    });
+  </script>
+</body>
+</html>

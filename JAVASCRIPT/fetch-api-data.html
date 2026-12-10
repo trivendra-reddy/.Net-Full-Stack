@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        img {
+            height: 350px;
+            width: 200px;
+        }
+
+        #container {
+            display: flex;
+            justify-content: space-evenly;
+            align-items: center;
+            border: 2px solid black;
+            margin: 20px;
+            background-color: gainsboro;
+            padding: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <script>
+
+        let body = document.querySelector("body")
+
+        fetch("https://dummyjson.com/recipes").then(
+            (response) => response.json()).then(
+                (data) => {
+                    // console.log(data.recipes);
+
+                    data.recipes.map((recipe) => {
+                        let image = document.createElement("img");
+                        let container = document.createElement('div')
+                        let textContainer = document.createElement('div')
+                        let title = document.createElement('h1')
+                        let instructionsHeading = document.createElement('h1')
+                        let mealTypeElement = document.createElement('h3')
+                        let serversElement = document.createElement('h3')
+                        let ratings = document.createElement('h3')
+                        let ingredientsElement = document.createElement("p")
+                        container.setAttribute("id", "container")
+
+
+                        image.src = recipe.image
+                        body.appendChild(container)
+                        container.appendChild(image)
+                        container.appendChild(textContainer)
+                        textContainer.appendChild(title)
+                        textContainer.appendChild(mealTypeElement)
+
+                        title.textContent = recipe.name
+                        mealTypeElement.textContent = `Meal Type :${recipe.mealType}`
+
+                        instructionsHeading.textContent = "Instructions :"
+                        textContainer.appendChild(instructionsHeading)
+                        const list = document.createElement("ol")
+                        recipe.instructions.map((instruction) => {
+                            const listItem = document.createElement("li")
+                            listItem.textContent = instruction;
+                            list.appendChild(listItem)
+                        })
+                        textContainer.appendChild(list)
+
+
+                    })
+                }).catch((err) => console.log(err)
+                )
+    </script>
+</body>
+
+</html>
