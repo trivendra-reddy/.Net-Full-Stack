@@ -1,0 +1,438 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f2f2f2;
+    color: #171717;
+    min-height: 100vh;
+}
+
+/* Center container */
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* Login and Registration */
+
+.form-box {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    padding: 35px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+h1 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -0.8px;
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    font-size: 14px;
+    color: #737373;
+    margin-bottom: 28px;
+    line-height: 1.5;
+}
+
+/* Input fields */
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #262626;
+}
+
+input {
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    border: 1px solid #d4d4d4;
+    border-radius: 6px;
+    background: #fafafa;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: 0.2s;
+}
+
+input::placeholder {
+    color: #a3a3a3;
+}
+
+input:focus {
+    background: #ffffff;
+    border-color: #171717;
+}
+
+/* Buttons */
+
+.btn {
+    width: 100%;
+    height: 48px;
+    margin-top: 8px;
+    background: #080808;
+    color: #ffffff;
+    border: 1px solid #080808;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.btn:hover {
+    background: #333333;
+}
+
+.btn:active {
+    transform: scale(0.99);
+}
+
+/* Messages */
+
+.message {
+    font-size: 13px;
+    margin: 5px 0 12px;
+    min-height: 17px;
+    font-weight: 500;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.success {
+    color: #15803d;
+}
+
+/* Bottom text */
+
+.bottom-text {
+    text-align: center;
+    font-size: 13px;
+    color: #737373;
+    margin-top: 23px;
+}
+
+.bottom-text a {
+    color: #080808;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+/* Home page */
+
+.home-box {
+    width: 100%;
+    max-width: 500px;
+    background: #ffffff;
+    padding: 35px;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.home-box h1 {
+    font-size: 28px;
+}
+
+.home-box .subtitle {
+    margin-bottom: 25px;
+}
+
+/* User details */
+
+.user-card {
+    background: #f7f7f7;
+    padding: 22px;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+    margin: 20px 0;
+}
+
+.user-card h2 {
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.user-card p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 13px;
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+    color: #737373;
+    overflow-wrap: anywhere;
+}
+
+.user-card p:last-child {
+    border-bottom: none;
+}
+
+.user-card strong {
+    min-width: 90px;
+    color: #262626;
+}
+
+.user-card span {
+    color: #525252;
+}
+
+/* Logout button */
+
+.logout-btn {
+    background: #080808;
+}
+
+.logout-btn:hover {
+    background: #333333;
+}
+
+/* Mobile responsive */
+
+@media (max-width: 480px) {
+    .form-box,
+    .home-box {
+        padding: 25px 20px;
+    }
+
+    h1,
+    .home-box h1 {
+        font-size: 24px;
+    }
+}
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f2f2f2;
+    color: #111;
+    min-height: 100vh;
+}
+
+/* Page layout */
+
+.container {
+    min-height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+/* Remove any old decorative panels */
+
+.container::before,
+.container::after {
+    display: none !important;
+    content: none !important;
+}
+
+/* Form card */
+
+.form-box {
+    display: block !important;
+    width: 100%;
+    max-width: 390px;
+    padding: 35px;
+    background: #fff;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.04);
+}
+
+.form-box h1 {
+    display: block;
+    width: 100%;
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: -1px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.form-box .subtitle {
+    display: block;
+    width: 100%;
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+/* Form */
+
+.form-box form {
+    display: block;
+    width: 100%;
+}
+
+.form-group {
+    display: block;
+    width: 100%;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input {
+    display: block;
+    width: 100%;
+    height: 46px;
+    padding: 0 12px;
+    background: #fafafa;
+    border: 1px solid #d5d5d5;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.form-group input:focus {
+    background: white;
+    border-color: #111;
+}
+
+/* Button */
+
+.form-box .btn {
+    display: block;
+    width: 100%;
+    height: 48px;
+    margin-top: 8px;
+    background: #080808;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.form-box .btn:hover {
+    background: #333;
+}
+
+/* Messages */
+
+.message {
+    display: block;
+    min-height: 17px;
+    margin-bottom: 10px;
+    font-size: 13px;
+}
+
+.error {
+    color: #dc2626;
+}
+
+.success {
+    color: #15803d;
+}
+
+/* Register link */
+
+.bottom-text {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 24px;
+    font-size: 13px;
+    color: #777;
+}
+
+.bottom-text a {
+    color: #111;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.bottom-text a:hover {
+    text-decoration: underline;
+}
+
+/* Home page */
+
+.home-box {
+    width: 100%;
+    max-width: 500px;
+    padding: 35px;
+    background: white;
+    border: 1px solid #e5e5e5;
+    border-radius: 10px;
+}
+
+.user-card {
+    padding: 22px;
+    margin: 20px 0;
+    background: #f7f7f7;
+    border: 1px solid #e5e5e5;
+    border-radius: 7px;
+}
+
+.user-card h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+}
+
+.user-card p {
+    padding: 12px 0;
+    border-bottom: 1px solid #e5e5e5;
+    font-size: 13px;
+    color: #555;
+}
+
+.user-card strong {
+    color: #111;
+}
+
+.home-box .btn {
+    width: 100%;
+}
+
+@media(max-width: 480px) {
+    .form-box,
+    .home-box {
+        padding: 25px 20px;
+    }
+}
