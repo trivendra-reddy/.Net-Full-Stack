@@ -1,0 +1,31 @@
+<h1>Student-Form</h1>
+
+
+<form [formGroup]="StudentForm" (ngSubmit)="getSubmit()">
+    <fieldset><legend>Student-Registration</legend>
+    
+   <div class="labels">
+   <label> StudentName:</label><input type="text" formControlName="StudentName" placeholder="Enter Name"><br>
+ <label> RollNo:</label><input type="number" formControlName="RollNo" placeholder="Enter RollNo"><br>
+<label>Branch:</label><input type="string" formControlName="Branch" placeholder="Enter Branch"><br>
+  <label>  Email:</label><input type="email" formControlName="Email" placeholder="Enter Email"><br>
+    <button type="submit">Register</button>
+
+    
+    </div> 
+    @if(values.email.invalid){
+        <h4>Give correct email</h4>
+    }
+    @if (values) {
+  <h2>Submitted Student Details</h2>
+
+  <p>Student Name: {{values.StudentName}}</p>
+  <p>Roll No: {{values.RollNo}}</p>
+  <p>Branch: {{values.Branch}}</p>
+  <p>Email: {{values.Email}}</p>
+}
+    </fieldset>
+    </form>
+
+    
+    

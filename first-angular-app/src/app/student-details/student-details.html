@@ -1,0 +1,52 @@
+<!-- this lines calls the data from main.ts this is parent child communication.-->
+<div>
+<h3>Student Details</h3>
+
+    <ul type="circle">
+        <li>Name = {{name}} </li>
+        <li>Roll = {{roll}}</li>
+        <li>Branch = {{branch}}</li>
+    </ul>
+</div>
+
+<!-- used to loop the items in the array which is in student-details.ts  -->
+<h1>Student Results</h1>
+ <div class="s1">
+  @for(student of students; track student.name) {<!-- here we aslo use (let i=$index ) after track.
+                                                    it represents the current position of th element-->
+<div class="s2">
+  <h3>{{student.name.toUpperCase()}}</h3>
+
+  <h3>{{student.marks}}</h3>
+
+  @if(student.marks >= 35) {
+    <h3 [ngStyle]="{'color': 'green'}">Passed!</h3>
+    <!-- ngStyle is same as like normal css tag.purpose is same but syntax is different -->
+  }
+  @else {
+    <h3 [ngStyle]="{'color': 'red'}">Failed</h3>
+  }
+  </div>
+
+}
+</div>
+
+<!-- here we using [(ngModel)] it is two-way data  binding.used to display input immidately what user enter.
+      if one letter enter it prints one letter.
+       
+     " | " symbol called pipeline used to transform or modify the data-->
+<div class="s3">
+    <form action="#" >
+        Enter a name:<br>
+        <input type="text" name="StuentName" [(ngModel)]="name1" ><br><br>
+        <p>Upper Case:<br>{{name1 | uppercase}}<br><br>Title Case:<br>{{name1|titlecase}}</p>
+        Enter an amount(INR):<br>
+        <input type="number" name="amount" [(ngModel)]="num1"><br><br>
+        <p>{{num1 | percent}}</p>
+        Enter decimals:<br>
+        <input type="number" name="decimals" [(ngModel)]="num2"><br><br>
+        <p>{{num2 | currency:"$"}}</p>
+    </form>
+</div>
+
+
