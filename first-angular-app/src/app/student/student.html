@@ -1,0 +1,38 @@
+<h1>Student Management</h1>
+<div class="main">
+<form #StudentForm="ngForm" (ngSubmit)="addStudent()">
+
+  <input
+    type="text"
+    [(ngModel)]="Name1"
+    name="Name1"
+    placeholder="Enter student name">
+
+  <button type="submit">Add</button>
+
+</form>
+
+
+
+<button type="button" (click)="count()">Count</button>
+@if(showCount){
+    <h3>Student Count : {{studentCount}}</h3>
+}
+
+
+<h2>Student List</h2>
+
+@for(play of players; track $index; let i = $index) {
+
+  <div class="sec2">
+    <span>{{i + 1}}. {{play}}</span>
+
+    <button type="button" (click)="deleteStudent(i)">
+      Delete
+    </button>
+  </div>
+
+  
+
+}
+</div>
