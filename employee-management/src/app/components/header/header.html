@@ -1,0 +1,53 @@
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark px-4">
+
+  <a class="navbar-brand" routerLink="/">
+    Employee Management
+  </a>
+
+  <div class="ms-auto d-flex align-items-center gap-3">
+
+    <ng-container *ngIf="auth.isLoggedIn(); else loginLink">
+
+      <span class="text-white">
+        Welcome, {{ auth.getUser()?.name }}
+      </span>
+
+      <a
+        *ngIf="auth.getRole() === 'ADMIN'"
+        routerLink="/admin/dashboard"
+        class="btn btn-outline-light btn-sm">
+        Dashboard
+      </a>
+
+      <a
+        *ngIf="auth.getRole() === 'ADMIN'"
+        routerLink="/admin/employees"
+        class="btn btn-outline-light btn-sm">
+        Employees
+      </a>
+
+      <a
+        *ngIf="auth.getRole() === 'EMPLOYEE'"
+        routerLink="/employee/dashboard"
+        class="btn btn-outline-light btn-sm">
+        My Dashboard
+      </a>
+
+      <button
+        class="btn btn-danger btn-sm"
+        (click)="logout()">
+        Logout
+      </button>
+
+    </ng-container>
+
+    <ng-template #loginLink>
+      <a routerLink="/login" class="btn btn-primary btn-sm">
+        Login
+      </a>
+    </ng-template>
+
+  </div>
+
+</nav>

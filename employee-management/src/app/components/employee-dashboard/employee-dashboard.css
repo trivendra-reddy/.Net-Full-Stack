@@ -1,0 +1,13 @@
+
+.card {
+  border-radius: 12px;
+}
+
+.card-body {
+  padding: 22px;
+}
+
+.badge {
+  padding: 8px 14px;
+  font-size: 13px;
+}

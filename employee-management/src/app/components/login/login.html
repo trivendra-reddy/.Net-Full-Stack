@@ -1,0 +1,67 @@
+
+<div class="login-container">
+
+  <div class="card login-card shadow">
+
+    <div class="card-header text-center bg-primary text-white">
+      <h3>Employee Management</h3>
+      <p class="mb-0">Login to your account</p>
+    </div>
+
+    <div class="card-body">
+
+      <form (ngSubmit)="login()" #loginForm="ngForm">
+
+        <div class="mb-3">
+          <label class="form-label">Email</label>
+
+          <input
+            type="email"
+            class="form-control"
+            name="email"
+            [(ngModel)]="email"
+            placeholder="Enter your email"
+            required
+            email
+          />
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Password</label>
+
+          <input
+            type="password"
+            class="form-control"
+            name="password"
+            [(ngModel)]="password"
+            placeholder="Enter your password"
+            required
+          />
+        </div>
+
+        <div *ngIf="errorMessage" class="alert alert-danger">
+          {{ errorMessage }}
+        </div>
+
+        <button
+          type="submit"
+          class="btn btn-primary w-100"
+          [disabled]="loginForm.invalid"
+        >
+          Login
+        </button>
+
+      </form>
+
+      <hr>
+
+      <div class="small text-muted">
+        <p><strong>Admin:</strong> admin@gmail.com / Admin@123</p>
+        <p><strong>Employee:</strong> employee@gmail.com / Employee@123</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>

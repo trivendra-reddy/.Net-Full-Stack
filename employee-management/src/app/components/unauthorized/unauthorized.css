@@ -1,0 +1,14 @@
+
+.unauthorized-container {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f8fafc;
+}
+
+.card {
+  max-width: 450px;
+  border: none;
+  border-radius: 15px;
+}

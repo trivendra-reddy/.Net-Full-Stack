@@ -1,0 +1,12 @@
+
+.container {
+  padding-bottom: 30px;
+}
+
+table {
+  vertical-align: middle;
+}
+
+th {
+  white-space: nowrap;
+}

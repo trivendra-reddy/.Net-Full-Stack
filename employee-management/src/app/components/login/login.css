@@ -1,0 +1,24 @@
+
+.login-container {
+  min-height: 85vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f1f5f9;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 430px;
+  border: none;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.login-card .card-header {
+  padding: 25px;
+}
+
+.login-card .card-body {
+  padding: 30px;
+}
