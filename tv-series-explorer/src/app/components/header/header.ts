@@ -1,0 +1,2 @@
+import { Component } from '@angular/core'; import { RouterLink } from '@angular/router';
+@Component({ selector: 'app-header', standalone: true, imports: [RouterLink], template: `<nav class="navbar navbar-expand-lg navbar-dark site-nav"><div class="container"><a class="navbar-brand fw-bold" routerLink="/home">📺 Series Explorer</a><div class="navbar-nav ms-auto flex-row gap-3"><a class="nav-link" routerLink="/home">Home</a><a class="nav-link" routerLink="/shows">TV Shows</a></div></div></nav>` }) export class Header {}

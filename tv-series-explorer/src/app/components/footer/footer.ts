@@ -1,0 +1,2 @@
+import { Component } from '@angular/core';
+@Component({ selector: 'app-footer', standalone: true, template: `<footer class="site-footer"><div class="container d-flex flex-column flex-sm-row justify-content-between gap-2"><span>© {{ year }} Series Explorer</span><span>Show information provided by <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a></span></div></footer>` }) export class Footer { year = new Date().getFullYear(); }
