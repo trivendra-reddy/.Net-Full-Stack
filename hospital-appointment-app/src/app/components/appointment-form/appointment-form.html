@@ -1,0 +1,339 @@
+<div class="card shadow-sm">
+
+  <div class="card-header bg-primary text-white">
+
+    <h4 class="mb-0">
+      Book Your Appointment
+    </h4>
+
+  </div>
+
+  <div class="card-body">
+
+    <form
+      #appointmentForm="ngForm"
+      (ngSubmit)="bookAppointment(appointmentForm)">
+
+      <!-- Patient Name -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Patient Name
+        </label>
+
+        <input
+          type="text"
+          class="form-control"
+          name="patientName"
+          [(ngModel)]="patientName"
+          #name="ngModel"
+          required
+          minlength="3"
+          placeholder="Enter patient name">
+
+        @if (name.invalid && name.touched) {
+
+          <div class="text-danger small">
+
+            @if (name.errors?.['required']) {
+              Patient name is required.
+            }
+
+            @if (name.errors?.['minlength']) {
+              Name must contain at least 3 characters.
+            }
+
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Age -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Age
+        </label>
+
+        <input
+          type="number"
+          class="form-control"
+          name="age"
+          [(ngModel)]="age"
+          #ageField="ngModel"
+          required
+          min="1"
+          max="120"
+          placeholder="Enter age">
+
+        @if (ageField.invalid && ageField.touched) {
+
+          <div class="text-danger small">
+            Enter a valid age between 1 and 120.
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Gender -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Gender
+        </label>
+
+        <select
+          class="form-select"
+          name="gender"
+          [(ngModel)]="gender"
+          #genderField="ngModel"
+          required>
+
+          <option value="">Select Gender</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Other">Other</option>
+
+        </select>
+
+        @if (genderField.invalid && genderField.touched) {
+          <div class="text-danger small">
+            Please select gender.
+          </div>
+        }
+
+      </div>
+
+      <!-- Phone -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Phone Number
+        </label>
+
+        <input
+          type="tel"
+          class="form-control"
+          name="phone"
+          [(ngModel)]="phone"
+          #phoneField="ngModel"
+          required
+          pattern="[0-9]{10}"
+          maxlength="10"
+          placeholder="10-digit phone number">
+
+        @if (phoneField.invalid && phoneField.touched) {
+
+          <div class="text-danger small">
+            Enter a valid 10-digit phone number.
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Email -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Email
+        </label>
+
+        <input
+          type="email"
+          class="form-control"
+          name="email"
+          [(ngModel)]="email"
+          #emailField="ngModel"
+          required
+          email
+          placeholder="Enter email">
+
+        @if (emailField.invalid && emailField.touched) {
+
+          <div class="text-danger small">
+            Enter a valid email address.
+          </div>
+
+        }
+
+      </div>
+
+      <!-- Department -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Department
+        </label>
+
+        <select
+          class="form-select"
+          name="department"
+          [(ngModel)]="department"
+          #departmentField="ngModel"
+          required>
+
+          <option value="">Select Department</option>
+
+          @for (item of departments; track item) {
+
+            <option [value]="item">
+              {{ item }}
+            </option>
+
+          }
+
+        </select>
+
+        @if (departmentField.invalid && departmentField.touched) {
+          <div class="text-danger small">
+            Please select a department.
+          </div>
+        }
+
+      </div>
+
+      <!-- Doctor -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Doctor
+        </label>
+
+        <select
+          class="form-select"
+          name="doctor"
+          [(ngModel)]="doctor"
+          #doctorField="ngModel"
+          required>
+
+          <option value="">Select Doctor</option>
+
+          @for (item of doctors; track item) {
+
+            <option [value]="item">
+              {{ item }}
+            </option>
+
+          }
+
+        </select>
+
+        @if (doctorField.invalid && doctorField.touched) {
+          <div class="text-danger small">
+            Please select a doctor.
+          </div>
+        }
+
+      </div>
+
+      <!-- Appointment Date -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Appointment Date
+        </label>
+
+        <input
+          type="date"
+          class="form-control"
+          name="appointmentDate"
+          [(ngModel)]="appointmentDate"
+          #dateField="ngModel"
+          [min]="today"
+          required>
+
+        @if (dateField.invalid && dateField.touched) {
+          <div class="text-danger small">
+            Select today or a future date.
+          </div>
+        }
+
+      </div>
+
+      <!-- Appointment Time -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Appointment Time
+        </label>
+
+        <select
+          class="form-select"
+          name="appointmentTime"
+          [(ngModel)]="appointmentTime"
+          #timeField="ngModel"
+          required>
+
+          <option value="">Select Time</option>
+          <option value="09:00 AM">09:00 AM</option>
+          <option value="10:00 AM">10:00 AM</option>
+          <option value="11:00 AM">11:00 AM</option>
+          <option value="02:00 PM">02:00 PM</option>
+          <option value="03:00 PM">03:00 PM</option>
+          <option value="04:00 PM">04:00 PM</option>
+
+        </select>
+
+        @if (timeField.invalid && timeField.touched) {
+          <div class="text-danger small">
+            Please select an appointment time.
+          </div>
+        }
+
+      </div>
+
+      <!-- Reason -->
+
+      <div class="mb-3">
+
+        <label class="form-label">
+          Reason for Appointment
+        </label>
+
+        <textarea
+          class="form-control"
+          name="reason"
+          [(ngModel)]="reason"
+          #reasonField="ngModel"
+          required
+          minlength="5"
+          rows="3"
+          placeholder="Enter reason for appointment">
+        </textarea>
+
+        @if (reasonField.invalid && reasonField.touched) {
+          <div class="text-danger small">
+            Enter at least 5 characters.
+          </div>
+        }
+
+      </div>
+
+      <!-- Submit -->
+
+      <button
+        type="submit"
+        class="btn btn-primary w-100"
+        [disabled]="appointmentForm.invalid">
+
+        Book Appointment
+
+      </button>
+
+    </form>
+
+  </div>
+
+</div>

@@ -1,0 +1,93 @@
+<div class="card shadow-sm">
+
+  <div class="card-header bg-success text-white">
+
+    <h4 class="mb-0">
+      Appointment Details
+    </h4>
+
+  </div>
+
+  <div class="card-body">
+
+    @if (appointments.length === 0) {
+
+      <div class="alert alert-info mb-0">
+        No appointments booked yet.
+      </div>
+
+    } @else {
+
+      @for (appointment of appointments; track appointment.id) {
+
+        <div class="border rounded p-3 mb-3">
+
+          <div class="d-flex justify-content-between">
+
+            <h5 class="text-primary">
+              {{ appointment.patientName }}
+            </h5>
+
+            <span class="badge bg-success">
+              Booked
+            </span>
+
+          </div>
+
+          <p class="mb-1">
+            <strong>Age:</strong>
+            {{ appointment.age }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Gender:</strong>
+            {{ appointment.gender }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Phone:</strong>
+            {{ appointment.phone }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Department:</strong>
+            {{ appointment.department }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Doctor:</strong>
+            {{ appointment.doctor }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Date:</strong>
+            {{ appointment.appointmentDate }}
+          </p>
+
+          <p class="mb-1">
+            <strong>Time:</strong>
+            {{ appointment.appointmentTime }}
+          </p>
+
+          <p class="mb-3">
+            <strong>Reason:</strong>
+            {{ appointment.reason }}
+          </p>
+
+          <button
+            class="btn btn-outline-danger btn-sm"
+            (click)="cancel(appointment.id)">
+
+            Cancel Appointment
+
+          </button>
+
+        </div>
+
+      }
+
+    }
+
+  </div>
+
+</div>
