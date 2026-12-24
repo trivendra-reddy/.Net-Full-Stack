@@ -1,0 +1,27 @@
+
+.movie-card {
+  border: 1px solid #dee2e6;
+  border-radius: 12px;
+  overflow: hidden;
+  transition: transform 0.2s ease;
+}
+
+.movie-card:hover {
+  transform: translateY(-4px);
+}
+
+.movie-poster {
+  height: 280px;
+  width: 100%;
+  object-fit: cover;
+}
+
+.description {
+  min-height: 60px;
+  font-size: 13px;
+}
+
+.progress {
+  height: 9px;
+  border-radius: 10px;
+}

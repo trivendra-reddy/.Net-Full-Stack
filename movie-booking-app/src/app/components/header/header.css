@@ -1,0 +1,13 @@
+
+.navbar {
+  min-height: 65px;
+}
+
+.navbar-brand {
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+.nav-link {
+  margin-left: 15px;
+}

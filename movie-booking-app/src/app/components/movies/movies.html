@@ -1,0 +1,167 @@
+
+<div class="container py-4">
+
+  <!-- Heading -->
+
+  <div class="text-center mb-4">
+
+    <h1 class="fw-bold">Movie Ticket Booking</h1>
+
+    <p class="text-muted">
+      Book your favourite movie tickets online!
+    </p>
+
+  </div>
+
+  <!-- Filters -->
+
+  <div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+      <div class="row g-3">
+
+        <!-- Language Filter -->
+
+        <div class="col-md-4">
+
+          <label class="form-label fw-bold">
+            Select Language
+          </label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedLanguage">
+
+            <option value="All">All Languages</option>
+
+            <option
+              *ngFor="let language of languages"
+              [value]="language">
+
+              {{ language | uppercase }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+        <!-- Status Filter -->
+
+        <div class="col-md-4">
+
+          <label class="form-label fw-bold">
+            Select Movie Status
+          </label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedStatus">
+
+            <option value="All">All Status</option>
+            <option value="Now Showing">Now Showing</option>
+            <option value="Coming Soon">Coming Soon</option>
+            <option value="Housefull">Housefull</option>
+
+          </select>
+
+        </div>
+
+        <!-- Show Timing -->
+
+        <div class="col-md-4">
+
+          <label class="form-label fw-bold">
+            Show Timing
+          </label>
+
+          <select
+            class="form-select"
+            [(ngModel)]="selectedTiming">
+
+            <option
+              *ngFor="let timing of showTimings"
+              [value]="timing">
+
+              {{ timing }}
+
+            </option>
+
+          </select>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Selected Timing -->
+
+  <div class="alert alert-info">
+    Selected Show Time: <strong>{{ selectedTiming }}</strong>
+  </div>
+
+  <!-- Movie Count -->
+
+  <div class="d-flex justify-content-between mb-3">
+
+    <h4>Available Movies</h4>
+
+    <span class="badge bg-primary fs-6">
+      {{ filteredMovies.length }} Movies
+    </span>
+
+  </div>
+
+  <!-- Movie Cards -->
+
+  <div class="row g-4" *ngIf="filteredMovies.length > 0">
+
+    <div
+      class="col-xl-3 col-lg-4 col-md-6"
+      *ngFor="let movie of filteredMovies; trackBy: trackByMovieId">
+
+      <app-movie-card
+        [movie]="movie"
+        [showTiming]="selectedTiming"
+        (book)="getMovieBooked($event)">
+      </app-movie-card>
+
+    </div>
+
+  </div>
+
+  <!-- No Movies -->
+
+  <div
+    *ngIf="filteredMovies.length === 0"
+    class="alert alert-warning text-center">
+
+    <h4>No Movies Found</h4>
+
+    <p class="mb-0">
+      Please change your filters.
+    </p>
+
+  </div>
+
+  <!-- Selected Movie Debugging -->
+
+  <div *ngIf="selectedMovie" class="card mt-5">
+
+    <div class="card-header bg-dark text-white">
+      Selected Movie Information (JSON Debugging)
+    </div>
+
+    <div class="card-body">
+
+      <pre>{{ selectedMovie | json }}</pre>
+
+    </div>
+
+  </div>
+
+</div>

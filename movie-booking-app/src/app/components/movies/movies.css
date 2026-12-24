@@ -1,0 +1,9 @@
+
+.container {
+  min-height: 70vh;
+}
+
+pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
