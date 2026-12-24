@@ -1,0 +1,564 @@
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+    <a class="navbar-brand fw-bold">
+      JobPortal
+    </a>
+
+    <span class="text-white">
+      Find Your Dream Job
+    </span>
+  </div>
+</nav>
+
+<div class="container py-5">
+
+  <div class="text-center mb-4">
+    <h2 class="fw-bold">Online Job Application</h2>
+
+    <p class="text-secondary">
+      Complete the form below to apply for your desired position.
+    </p>
+  </div>
+
+  <div class="card shadow border-0">
+
+    <div class="card-body p-4">
+
+      <form
+        [formGroup]="applicationForm"
+        (ngSubmit)="submitApplication()">
+
+        <!-- PERSONAL DETAILS -->
+
+        <h5 class="section-title">1. Personal Details</h5>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+            <label class="form-label">Full Name</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="fullName"
+              placeholder="Enter your full name">
+
+            @if (f['fullName'].touched && f['fullName'].invalid) {
+              <small class="text-danger">
+                @if (f['fullName'].errors?.['required']) {
+                  Full name is required.
+                }
+                @else if (f['fullName'].errors?.['minlength']) {
+                  Minimum 3 characters required.
+                }
+                @else if (f['fullName'].errors?.['whitespace']) {
+                  Name cannot contain only spaces.
+                }
+              </small>
+            }
+          </div>
+
+          <div class="col-md-6">
+            <label class="form-label">Email Address</label>
+
+            <input
+              type="email"
+              class="form-control"
+              formControlName="email"
+              placeholder="example@gmail.com">
+
+            @if (f['email'].touched && f['email'].invalid) {
+              <small class="text-danger">
+                Please enter a valid email address.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Phone Number</label>
+
+            <input
+              type="tel"
+              class="form-control"
+              formControlName="phone"
+              maxlength="10"
+              placeholder="10-digit number">
+
+            @if (f['phone'].touched && f['phone'].invalid) {
+              <small class="text-danger">
+                Enter a valid 10-digit Indian mobile number.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Age</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="age"
+              placeholder="Enter your age">
+
+            @if (f['age'].touched && f['age'].invalid) {
+              <small class="text-danger">
+                Enter a valid age. Applicants must be at least 18.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Gender</label>
+
+            <select
+              class="form-select"
+              formControlName="gender">
+
+              <option value="">Select Gender</option>
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+
+            </select>
+
+            @if (f['gender'].touched && f['gender'].invalid) {
+              <small class="text-danger">
+                Please select your gender.
+              </small>
+            }
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- JOB DETAILS -->
+
+        <h5 class="section-title">2. Job Details</h5>
+
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <label class="form-label">Job Role</label>
+
+            <select
+              class="form-select"
+              formControlName="jobRole">
+
+              <option value="">Select Job Role</option>
+              <option value="Java Developer">Java Developer</option>
+              <option value="Angular Developer">Angular Developer</option>
+              <option value=".NET Developer">.NET Developer</option>
+              <option value="Full Stack Developer">Full Stack Developer</option>
+              <option value="Software Tester">Software Tester</option>
+
+            </select>
+
+            @if (f['jobRole'].touched && f['jobRole'].invalid) {
+              <small class="text-danger">Please select a job role.</small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Experience Level</label>
+
+            <select
+              class="form-select"
+              formControlName="experienceLevel">
+
+              <option value="">Select Experience</option>
+              <option value="Fresher">Fresher</option>
+              <option value="1-2 Years">1-2 Years</option>
+              <option value="3-5 Years">3-5 Years</option>
+              <option value="5+ Years">5+ Years</option>
+
+            </select>
+
+            @if (f['experienceLevel'].touched && f['experienceLevel'].invalid) {
+              <small class="text-danger">
+                Please select your experience level.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Expected Salary (₹ / month)</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="expectedSalary"
+              placeholder="Example: 25000">
+
+            @if (f['expectedSalary'].touched && f['expectedSalary'].invalid) {
+              <small class="text-danger">
+                Minimum expected salary is ₹10,000.
+              </small>
+            }
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- EDUCATION -->
+
+        <h5 class="section-title">3. Educational Details</h5>
+
+        <div class="row g-3">
+
+          <div class="col-md-4">
+            <label class="form-label">Qualification</label>
+
+            <select
+              class="form-select"
+              formControlName="qualification">
+
+              <option value="">Select Qualification</option>
+              <option value="B.Tech">B.Tech</option>
+              <option value="B.Sc">B.Sc</option>
+              <option value="B.Com">B.Com</option>
+              <option value="M.Tech">M.Tech</option>
+              <option value="MCA">MCA</option>
+              <option value="MBA">MBA</option>
+
+            </select>
+
+            @if (f['qualification'].touched && f['qualification'].invalid) {
+              <small class="text-danger">
+                Please select your qualification.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">College Name</label>
+
+            <input
+              type="text"
+              class="form-control"
+              formControlName="college"
+              placeholder="Enter college name">
+
+            @if (f['college'].touched && f['college'].invalid) {
+              <small class="text-danger">
+                Enter a valid college name.
+              </small>
+            }
+          </div>
+
+          <div class="col-md-4">
+            <label class="form-label">Graduation Year</label>
+
+            <input
+              type="number"
+              class="form-control"
+              formControlName="graduationYear"
+              placeholder="Example: 2026">
+
+            @if (f['graduationYear'].touched && f['graduationYear'].invalid) {
+              <small class="text-danger">
+                Enter a graduation year between 2000 and 2035.
+              </small>
+            }
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- SKILLS FORM ARRAY -->
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+          <h5 class="section-title mb-0">4. Technical Skills</h5>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary"
+            (click)="addSkill()">
+
+            + Add Skill
+
+          </button>
+
+        </div>
+
+        <div formArrayName="skills">
+
+          @for (skill of skills.controls; track $index) {
+
+            <div class="row mb-2">
+
+              <div class="col-10">
+
+                <input
+                  type="text"
+                  class="form-control"
+                  [formControlName]="$index"
+                  placeholder="Example: Java, Angular, SQL">
+
+                @if (skill.touched && skill.invalid) {
+                  <small class="text-danger">
+                    Please enter a skill.
+                  </small>
+                }
+
+              </div>
+
+              <div class="col-2">
+
+                <button
+                  type="button"
+                  class="btn btn-danger w-100"
+                  (click)="removeSkill($index)"
+                  [disabled]="skills.length === 1">
+
+                  X
+
+                </button>
+
+              </div>
+
+            </div>
+
+          }
+
+        </div>
+
+        <hr>
+
+        <!-- EXPERIENCE FORM ARRAY -->
+
+        <div class="d-flex justify-content-between align-items-center mb-3">
+
+          <h5 class="section-title mb-0">5. Previous Work Experience</h5>
+
+          <button
+            type="button"
+            class="btn btn-sm btn-outline-primary"
+            (click)="addExperience()">
+
+            + Add Experience
+
+          </button>
+
+        </div>
+
+        <div formArrayName="experiences">
+
+          @for (
+            experience of experiences.controls;
+            track $index;
+            let i = $index
+          ) {
+
+            <div
+              class="experience-box mb-3"
+              [formGroupName]="i">
+
+              <div class="d-flex justify-content-between mb-3">
+
+                <strong>Experience {{ i + 1 }}</strong>
+
+                <button
+                  type="button"
+                  class="btn btn-sm btn-outline-danger"
+                  (click)="removeExperience(i)">
+
+                  Remove
+
+                </button>
+
+              </div>
+
+              <div class="row g-3">
+
+                <div class="col-md-4">
+
+                  <label class="form-label">Company</label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="company">
+
+                  @if (experience.get('company')?.touched &&
+                       experience.get('company')?.invalid) {
+                    <small class="text-danger">
+                      Company is required.
+                    </small>
+                  }
+
+                </div>
+
+                <div class="col-md-4">
+
+                  <label class="form-label">Designation</label>
+
+                  <input
+                    type="text"
+                    class="form-control"
+                    formControlName="designation">
+
+                  @if (experience.get('designation')?.touched &&
+                       experience.get('designation')?.invalid) {
+                    <small class="text-danger">
+                      Designation is required.
+                    </small>
+                  }
+
+                </div>
+
+                <div class="col-md-4">
+
+                  <label class="form-label">Years of Experience</label>
+
+                  <input
+                    type="number"
+                    class="form-control"
+                    formControlName="years">
+
+                  @if (experience.get('years')?.touched &&
+                       experience.get('years')?.invalid) {
+                    <small class="text-danger">
+                      Enter at least 1 year.
+                    </small>
+                  }
+
+                </div>
+
+              </div>
+
+            </div>
+
+          }
+
+          @if (experiences.length === 0) {
+            <p class="text-secondary">
+              No previous experience added. You can skip this section if you are a fresher.
+            </p>
+          }
+
+        </div>
+
+        <hr>
+
+        <!-- ACCOUNT DETAILS -->
+
+        <h5 class="section-title">6. Account Details</h5>
+
+        <div class="row g-3">
+
+          <div class="col-md-6">
+
+            <label class="form-label">Password</label>
+
+            <input
+              type="password"
+              class="form-control"
+              formControlName="password"
+              placeholder="Minimum 8 characters">
+
+            @if (f['password'].touched && f['password'].invalid) {
+              <small class="text-danger">
+                Password is required and must contain at least 8 characters.
+              </small>
+            }
+
+          </div>
+
+          <div class="col-md-6">
+
+            <label class="form-label">Confirm Password</label>
+
+            <input
+              type="password"
+              class="form-control"
+              formControlName="confirmPassword"
+              placeholder="Re-enter password">
+
+            @if (f['confirmPassword'].touched &&
+                 f['confirmPassword'].invalid) {
+              <small class="text-danger">
+                Confirm password is required.
+              </small>
+            }
+
+            @if (
+              applicationForm.errors?.['passwordMismatch'] &&
+              f['confirmPassword'].touched
+            ) {
+              <small class="text-danger">
+                Passwords do not match.
+              </small>
+            }
+
+          </div>
+
+        </div>
+
+        <hr>
+
+        <!-- SUBMIT -->
+
+        <div class="text-center mt-4">
+
+          <button
+            type="submit"
+            class="btn btn-primary btn-lg px-5">
+
+            Submit Application
+
+          </button>
+
+          <button
+            type="button"
+            class="btn btn-secondary btn-lg ms-2"
+            (click)="applicationForm.reset()">
+
+            Reset
+
+          </button>
+
+        </div>
+
+      </form>
+
+    </div>
+  </div>
+
+  <!-- SUBMISSION RESULT -->
+
+  @if (submittedApplication) {
+
+    <div class="card shadow border-0 mt-4">
+
+      <div class="card-body">
+
+        <h4 class="text-success">
+          Application Submitted Successfully!
+        </h4>
+
+        <p>
+          Thank you,
+          <strong>{{ submittedApplication.fullName }}</strong>.
+        </p>
+
+        <p>
+          You applied for:
+          <strong>{{ submittedApplication.jobRole }}</strong>
+        </p>
+
+        <p>
+          Your skills:
+          {{ submittedApplication.skills.join(', ') }}
+        </p>
+
+      </div>
+
+    </div>
+
+  }
+
+</div>
