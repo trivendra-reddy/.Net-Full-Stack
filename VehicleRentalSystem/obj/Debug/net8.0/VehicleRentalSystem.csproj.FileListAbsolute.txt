@@ -1,0 +1,15 @@
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\bin\Debug\net8.0\VehicleRentalSystem.exe
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\bin\Debug\net8.0\VehicleRentalSystem.deps.json
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\bin\Debug\net8.0\VehicleRentalSystem.runtimeconfig.json
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\bin\Debug\net8.0\VehicleRentalSystem.dll
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\bin\Debug\net8.0\VehicleRentalSystem.pdb
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.AssemblyInfoInputs.cache
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.AssemblyInfo.cs
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.csproj.CoreCompileInputs.cache
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.sourcelink.json
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.dll
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\refint\VehicleRentalSystem.dll
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.pdb
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\VehicleRentalSystem.genruntimeconfig.cache
+C:\Users\Keert\OneDrive\Documents\.net_training\VehicleRentalSystem\obj\Debug\net8.0\ref\VehicleRentalSystem.dll
